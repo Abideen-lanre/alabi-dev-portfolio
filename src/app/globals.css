@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0f1b2d;
+  --color-navy-surface: #15263f;
+  --color-paper: #f4f6f8;
+  --color-amber: #ff9f1c;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --ink: #0f1b2d;
+  --navy-surface: #15263f;
+  --paper: #f4f6f8;
+  --amber: #ff9f1c;
+
+  --bg-page: #0f1b2d;
+  --bg-surface: #15263f;
+  --bg-surface-hover: #1b2f4d;
+  --text-primary: #f4f6f8;
+  --text-muted: #b6c2d2;
+  --amber-text: #ff9f1c;
+  --border-subtle: rgba(244, 246, 248, 0.12);
+  --border-strong: rgba(244, 246, 248, 0.24);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-page: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eef2f6;
+  --text-primary: #0f1b2d;
+  --text-muted: #475569;
+  --amber-text: #9a4d00;
+  --border-subtle: rgba(15, 27, 45, 0.12);
+  --border-strong: rgba(15, 27, 45, 0.24);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Smooth synchronized color cross-fade fallback for browsers without View Transitions */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, color, border-color !important;
+  transition-duration: 500ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* Disable default View Transitions cross-fade so clip-path circle animation controls the reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Theme-aware logo switching without hydration flicker */
+.logo-on-light {
+  display: none;
+}
+
+html.light .logo-on-dark {
+  display: none;
+}
+
+html.light .logo-on-light {
+  display: block;
+}
+
+/* Visible, accessible focus ring using single amber accent */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Single subtle hero entrance animation */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Calm live-availability pulse ring around the hero amber dot */
+@keyframes amber-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.amber-pulse-ring {
+  animation: amber-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-animate,
+  .amber-pulse-ring {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

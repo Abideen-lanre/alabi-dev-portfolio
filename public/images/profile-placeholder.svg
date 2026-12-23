@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760" role="img" aria-label="Portrait placeholder for Abideen Alabi">
+  <rect width="640" height="760" rx="24" fill="#15263F"/>
+  <rect x="20" y="20" width="600" height="720" rx="18" fill="none" stroke="#2B4366" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="320" cy="270" r="96" fill="#0F1B2D" stroke="#2B4366" stroke-width="3"/>
+  <circle cx="320" cy="248" r="34" fill="#2B4366"/>
+  <path d="M254 334 C264 294 292 282 320 282 C348 282 376 294 386 334" fill="#2B4366"/>
+  <circle cx="394" cy="202" r="8" fill="#FF9F1C"/>
+  <text x="320" y="454" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#F4F6F8">Abideen Alabi</text>
+  <text x="320" y="490" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#B6C2D2">Portrait photo placeholder</text>
+  <rect x="210" y="530" width="220" height="36" rx="18" fill="#0F1B2D" stroke="#2B4366" stroke-width="1.5"/>
+  <circle cx="234" cy="548" r="5" fill="#FF9F1C"/>
+  <text x="330" y="553" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#F4F6F8">Founder, Alabi.Dev</text>
+</svg>

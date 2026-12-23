@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Blockchain Voting System project preview placeholder">
+  <rect width="1200" height="720" fill="#15263F"/>
+  <rect x="48" y="48" width="1104" height="624" rx="18" fill="#0F1B2D" stroke="#2B4366" stroke-width="2"/>
+  <rect x="96" y="96" width="180" height="16" rx="8" fill="#2B4366"/>
+  <circle cx="1080" cy="104" r="10" fill="#FF9F1C"/>
+  <rect x="96" y="164" width="640" height="40" rx="8" fill="#15263F"/>
+  <rect x="96" y="232" width="460" height="20" rx="6" fill="#2B4366"/>
+  <rect x="96" y="300" width="310" height="240" rx="14" fill="#15263F" stroke="#2B4366" stroke-width="2"/>
+  <rect x="445" y="300" width="310" height="240" rx="14" fill="#15263F" stroke="#FF9F1C" stroke-width="2"/>
+  <rect x="794" y="300" width="310" height="240" rx="14" fill="#15263F" stroke="#2B4366" stroke-width="2"/>
+  <circle cx="600" cy="392" r="24" fill="#FF9F1C"/>
+  <text x="600" y="616" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#B6C2D2">Blockchain Voting System — Screenshot Placeholder</text>
+</svg>
