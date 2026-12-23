@@ -58,7 +58,7 @@ html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
   transition-property: background-color, color, border-color !important;
-  transition-duration: 500ms !important;
+  transition-duration: 800ms !important;
   transition-timing-function: ease !important;
 }
 

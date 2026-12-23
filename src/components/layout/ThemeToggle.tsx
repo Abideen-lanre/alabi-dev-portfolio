@@ -5,7 +5,8 @@ import { useSyncExternalStore } from "react";
 const STORAGE_KEY = "alabi-theme";
 const THEME_EVENT = "alabi-theme-change";
 const TRANSITION_CLASS = "theme-transition";
-const TRANSITION_MS = 500;
+const FALLBACK_TRANSITION_MS = 800;
+const VIEW_TRANSITION_MS = 1000;
 
 let transitionTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -63,10 +64,11 @@ export function ThemeToggle() {
       transitionTimer = setTimeout(() => {
         root.classList.remove(TRANSITION_CLASS);
         transitionTimer = null;
-      }, TRANSITION_MS);
+      }, FALLBACK_TRANSITION_MS);
       return;
     }
 
+    // Confirm the reveal origin: start the circle from the exact center of the clicked toggle icon.
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -90,8 +92,8 @@ export function ThemeToggle() {
           ],
         },
         {
-          duration: 700,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          duration: VIEW_TRANSITION_MS,
+          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
           pseudoElement: "::view-transition-new(root)",
         }
       );
