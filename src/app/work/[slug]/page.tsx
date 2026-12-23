@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import SlidingUnderlineLink from "@/components/ui/SlidingUnderlineLink";
 import { CaseStudyLinks } from "@/components/work/CaseStudyLinks";
+import { ProjectCaseStudyDetails } from "@/components/work/ProjectCaseStudyDetails";
 
 const statusBadgeLabels: Partial<Record<ProjectStatus, string>> = {
   "in-progress": "In progress",
@@ -92,9 +93,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <CaseStudyLinks
               liveUrl={project.liveUrl}
               repoUrl={project.repoUrl}
+              liveLabel={project.liveLabel}
             />
           </StaggerItem>
-          {project.stack.slice(0, 3).map((tech) => (
+          {project.stack
+            .slice(0, project.caseStudy ? 4 : 3)
+            .map((tech) => (
             <StaggerItem key={tech} y={10} lift>
               <Badge>{tech}</Badge>
             </StaggerItem>
@@ -117,7 +121,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         />
       </RevealClip>
 
-      <div className="mt-12 space-y-10">
+      {project.caseStudy ? (
+        <ProjectCaseStudyDetails project={project} />
+      ) : (
+        <div className="mt-12 space-y-10">
         <section aria-labelledby="overview-heading">
           <Stagger stagger={0.12} className="space-y-3">
             <StaggerItem>
@@ -234,13 +241,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <CaseStudyLinks
               liveUrl={project.liveUrl}
               repoUrl={project.repoUrl}
+              liveLabel={project.liveLabel}
             />
             <ButtonLink href="/contact" variant="ghost" size="md">
               Discuss a project
             </ButtonLink>
           </div>
         </section>
-      </div>
+        </div>
+      )}
 
       <nav
         aria-label="Case study navigation"

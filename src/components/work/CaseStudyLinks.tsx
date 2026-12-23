@@ -1,13 +1,18 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 
-// Live demo and source repository action buttons for a case study.
+// Live demo/site and source repository action buttons for a case study.
 interface CaseStudyLinksProps {
   liveUrl?: string;
   repoUrl?: string;
+  liveLabel?: string;
 }
 
-export function CaseStudyLinks({ liveUrl, repoUrl }: CaseStudyLinksProps) {
+export function CaseStudyLinks({
+  liveUrl,
+  repoUrl,
+  liveLabel = "Live demo",
+}: CaseStudyLinksProps) {
   if (!liveUrl && !repoUrl) {
     return (
       <p className="text-sm text-[var(--text-muted)]">
@@ -21,7 +26,7 @@ export function CaseStudyLinks({ liveUrl, repoUrl }: CaseStudyLinksProps) {
       {liveUrl ? (
         <StaggerItem>
           <ButtonLink href={liveUrl} variant="primary" size="md" external>
-            Live demo
+            {liveLabel}
           </ButtonLink>
         </StaggerItem>
       ) : null}

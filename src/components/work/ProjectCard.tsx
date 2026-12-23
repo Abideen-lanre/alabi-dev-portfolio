@@ -85,7 +85,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[var(--amber)] bg-[var(--amber)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:brightness-105"
                   >
-                    Live demo
+                    {project.liveLabel ?? "Live demo"}
                   </a>
                 ) : null}
                 {project.repoUrl ? (
