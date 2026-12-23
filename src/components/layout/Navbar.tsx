@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/data/site";
 import Magnetic from "@/components/motion/Magnetic";
 import { AmberDot } from "@/components/ui/AmberDot";
@@ -143,46 +143,57 @@ export function Navbar() {
       </div>
 
       {/* Mobile navigation drawer */}
-      {menuOpen ? (
-        <div
-          id="mobile-menu"
-          className="border-t border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 pb-6 pt-4 md:hidden"
-        >
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {site.navLinks.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-base font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
-                >
-                  {active ? <AmberDot /> : null}
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+      <AnimatePresence initial={false}>
+        {menuOpen ? (
+          <motion.div
+            id="mobile-menu"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={reduce ? undefined : { height: 0, opacity: 0 }}
+            transition={{
+              duration: reduce ? 0 : 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-page)] md:hidden"
+          >
+            <div className="px-4 pb-6 pt-4">
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
+                {site.navLinks.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-base font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
+                    >
+                      {active ? <AmberDot /> : null}
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-4">
-            <ResumeButton
-              variant="ghost"
-              className="w-full"
-              onClick={() => setMenuOpen(false)}
-            />
-            <ButtonLink
-              href="/contact"
-              size="lg"
-              className="w-full"
-              onClick={() => setMenuOpen(false)}
-            >
-              Hire me
-            </ButtonLink>
-          </div>
-        </div>
-      ) : null}
+              <div className="mt-4 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-4">
+                <ResumeButton
+                  variant="ghost"
+                  className="w-full"
+                  onClick={() => setMenuOpen(false)}
+                />
+                <ButtonLink
+                  href="/contact"
+                  size="lg"
+                  className="w-full"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Hire me
+                </ButtonLink>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
       <ScrollProgress />
     </header>
   );

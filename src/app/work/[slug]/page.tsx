@@ -102,14 +102,18 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </Stagger>
       </header>
 
-      <RevealClip className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <RevealClip
+        delay={0.1}
+        className="group mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)]"
+      >
         <Image
           src={project.image}
           alt={project.imageAlt}
           width={1600}
           height={900}
           priority
-          className="h-auto w-full object-contain"
+          sizes="(max-width: 1024px) 100vw, 896px"
+          className="h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.01]"
         />
       </RevealClip>
 

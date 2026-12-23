@@ -24,7 +24,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       <TiltCard className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-300 hover:border-[var(--amber)]/70">
         <Link
           href={`/work/${project.slug}`}
-          className="relative block aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]"
+          className="relative block aspect-[2/1] overflow-hidden rounded-t-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]"
         >
           <Image
             src={project.image}
@@ -33,7 +33,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             priority={priority}
             loading={priority ? undefined : "lazy"}
             sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 560px"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.015]"
           />
         </Link>
 

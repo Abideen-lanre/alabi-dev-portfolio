@@ -11,24 +11,25 @@ interface RevealClipProps {
   amount?: number;
 }
 
-// Reveals media or a panel with a left-to-right clip-path mask once on scroll.
+// Reveals media with a smooth lift, settle, and subtle scale once on scroll.
+// Uses transform/opacity only so images always render reliably across browsers.
 export default function RevealClip({
   children,
   className,
   x = 0,
   delay = 0,
-  amount = 0.2,
+  amount = 0.15,
 }: RevealClipProps) {
   const reduce = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { clipPath: "inset(0 100% 0 0)", x }}
-      whileInView={{ clipPath: "inset(0 0 0 0)", x: 0 }}
+      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.985, x }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, x: 0 }}
       viewport={{ once: true, amount }}
       transition={{
-        duration: reduce ? 0 : 0.8,
+        duration: reduce ? 0 : 0.7,
         delay: reduce ? 0 : delay,
         ease: [0.22, 1, 0.36, 1],
       }}

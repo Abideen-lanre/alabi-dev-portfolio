@@ -1,5 +1,4 @@
-// Project case studies data.
-// PLACEHOLDER: Replace all project copy, metrics, links, and screenshot images in /public/images/projects/ with your real work.
+// Project case studies and selected work data.
 
 export type ProjectStatus = "live" | "in-progress" | "prototype" | "concept";
 
@@ -44,27 +43,6 @@ export const projects: Project[] = [
     status: "concept",
   },
   {
-    slug: "blockchain-voting-system",
-    title: "Blockchain Voting System",
-    tagline:
-      "A smart-contract voting system where every vote is recorded on-chain, so anyone can verify the results.",
-    overview:
-      "A working prototype of a decentralized voting application: a Solidity smart contract that enforces the voting rules, tested with Hardhat, and a web interface connected to it through ethers.js.",
-    problem:
-      "In many elections, voters have to trust a count they cannot check, and a single central database can be changed without anyone noticing. This project explores how blockchain can make results transparent and tamper-resistant.",
-    solution:
-      "Wrote a Solidity smart contract to handle the voting logic and record votes on-chain, backed by automated Hardhat tests. Connected it to a web frontend with ethers.js so votes and results are read directly from the contract.",
-    stack: ["Solidity", "Hardhat", "ethers.js", "HTML/CSS/JS"],
-    outcome:
-      "A tested, working prototype that shows how on-chain voting makes results publicly verifiable.",
-    // TODO: add repoUrl once the repo is public, e.g. "https://github.com/Abideen-lanre/<repo-name>"
-    image: "/images/projects/blockchain-voting.jpg",
-    imageAlt: "Interface preview of the Blockchain Voting System prototype",
-    featured: true,
-    status: "prototype",
-    badgeLabel: "Demo · testnet",
-  },
-  {
     slug: "givechain-ng",
     title: "GiveChain NG",
     tagline:
@@ -78,7 +56,6 @@ export const projects: Project[] = [
     stack: ["Blockchain", "Smart contracts", "Web app", "API server"],
     outcome:
       "In development: the project structure and documentation are in place and the build is in progress.",
-    // TODO: add repoUrl once the repo is public
     image: "/images/projects/donation-tracker.png",
     imageAlt: "Preview of the GiveChain NG donation tracking platform",
     featured: true,
@@ -99,10 +76,31 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
     outcome:
       "In development: the React front-end is complete, and the Express back-end is running and connected to PostgreSQL. Bookings, accounts and the admin dashboard are next.",
+    repoUrl: "https://github.com/Abideen-lanre/JMK-Cleaners",
     image: "/images/projects/jumeekay-cleaning.png",
     imageAlt: "Website preview of the JMK Cleaners project",
     featured: true,
     status: "in-progress",
+  },
+  {
+    slug: "blockchain-voting-system",
+    title: "Blockchain Voting System",
+    tagline:
+      "A smart-contract voting system where every vote is recorded on-chain, so anyone can verify the results.",
+    overview:
+      "A working prototype of a decentralized voting application: a Solidity smart contract that enforces the voting rules, tested with Hardhat, and a web interface connected to it through ethers.js.",
+    problem:
+      "In many elections, voters have to trust a count they cannot check, and a single central database can be changed without anyone noticing. This project explores how blockchain can make results transparent and tamper-resistant.",
+    solution:
+      "Wrote a Solidity smart contract to handle the voting logic and record votes on-chain, backed by automated Hardhat tests. Connected it to a web frontend with ethers.js so votes and results are read directly from the contract.",
+    stack: ["Solidity", "Hardhat", "ethers.js", "HTML/CSS/JS"],
+    outcome:
+      "A tested, working prototype that shows how on-chain voting makes results publicly verifiable.",
+    image: "/images/projects/blockchain-voting.jpg",
+    imageAlt: "Interface preview of the Blockchain Voting System prototype",
+    featured: true,
+    status: "prototype",
+    badgeLabel: "Demo · testnet",
   },
 ];
 

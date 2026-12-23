@@ -3,6 +3,7 @@ import Image from "next/image";
 import { skillGroups } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 import Magnetic from "@/components/motion/Magnetic";
+import Reveal from "@/components/motion/Reveal";
 import RevealClip from "@/components/motion/RevealClip";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { AmberDot } from "@/components/ui/AmberDot";
@@ -102,26 +103,25 @@ export default function AboutPage() {
         />
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {skillGroups.map((group) => (
-            <div
-              key={group.category}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
-            >
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
-                <AmberDot />
-                <span>{group.category}</span>
-              </h3>
-              <Stagger
-                stagger={0.05}
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {group.items.map((skill) => (
-                  <StaggerItem key={skill} lift y={10}>
-                    <Badge>{skill}</Badge>
-                  </StaggerItem>
-                ))}
-              </Stagger>
-            </div>
+          {skillGroups.map((group, index) => (
+            <Reveal key={group.category} delay={index * 0.08} className="h-full">
+              <div className="h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-200 hover:border-[var(--amber)]/40">
+                <h3 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
+                  <AmberDot />
+                  <span>{group.category}</span>
+                </h3>
+                <Stagger
+                  stagger={0.05}
+                  className="mt-4 flex flex-wrap gap-2"
+                >
+                  {group.items.map((skill) => (
+                    <StaggerItem key={skill} lift y={10}>
+                      <Badge>{skill}</Badge>
+                    </StaggerItem>
+                  ))}
+                </Stagger>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>

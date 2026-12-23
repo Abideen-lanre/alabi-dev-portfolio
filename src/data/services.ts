@@ -1,5 +1,4 @@
 // Services, process steps, and technical skills data.
-// PLACEHOLDER: Refine service bullets, process descriptions, and skill lists to match your offerings.
 
 export interface ServiceItem {
   id: string;
@@ -25,7 +24,6 @@ export const services: ServiceItem[] = [
     title: "Web Apps & Websites",
     summary:
       "Fast, conversion-ready websites and full-stack applications engineered for reliability.",
-    // PLACEHOLDER: Refine these three outcome-focused bullets
     bullets: [
       "Mobile-first interfaces that load quickly from social links and turn visitors into inquiries.",
       "Clean backend APIs, databases, and authentication built to stay secure as you scale.",
@@ -37,7 +35,6 @@ export const services: ServiceItem[] = [
     title: "Web3 / dApp Development",
     summary:
       "Practical decentralized applications focused on usability, safety, and clear user flows.",
-    // PLACEHOLDER: Refine these three outcome-focused bullets
     bullets: [
       "Smart contract architecture and testing designed around real business logic, not hype.",
       "Smooth wallet connection, transaction states, and readable feedback for everyday users.",
@@ -73,7 +70,6 @@ export const processSteps: ProcessStep[] = [
   },
 ];
 
-// PLACEHOLDER: Update these skill lists on /about as your stack evolves.
 export const skillGroups: SkillGroup[] = [
   {
     category: "Frontend",
