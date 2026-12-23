@@ -77,7 +77,7 @@ export const projects: Project[] = [
     outcome:
       "In development: the React front-end is complete, and the Express back-end is running and connected to PostgreSQL. Bookings, accounts and the admin dashboard are next.",
     repoUrl: "https://github.com/Abideen-lanre/JMK-Cleaners",
-    image: "/images/projects/jumeekay-cleaning.png",
+    image: "/images/projects/jmk-cleaners.jpg",
     imageAlt: "Website preview of the JMK Cleaners project",
     featured: true,
     status: "in-progress",
